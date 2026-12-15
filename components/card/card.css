@@ -1,0 +1,33 @@
+.card{display:grid;grid-template-columns:240px 1fr;overflow:hidden}
+.card .left{display:flex;flex-direction:column;gap:8px;padding:14px;border-right:1px solid var(--border)}
+.card .thumb{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;border:1px solid var(--border);background:var(--ground)}
+.card .fname{font:500 .82rem var(--f-mono);word-break:break-all}
+.card .meta{font:.72rem var(--f-mono);color:var(--muted)}
+.card .status{display:inline-flex;align-items:center;gap:6px;font:600 .72rem var(--f-mono);text-transform:uppercase;letter-spacing:.06em}
+.card .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.card .s-done{color:var(--cream)} .card .s-working{color:var(--teal)} .card .s-queued,.card .s-idle{color:var(--muted)} .card .s-failed{color:var(--danger)}
+.card .s-working .dot{animation:pa-pulse 1s infinite}
+@keyframes pa-pulse{50%{opacity:.25}}
+.card .found{font:.72rem/1.4 var(--f-mono);border:1px solid var(--border);border-radius:6px;padding:6px 8px;color:var(--muted)}
+.card .found.yes{border-color:rgba(63,167,160,.5);color:var(--teal)}
+.card .remove{margin-top:auto;align-self:flex-start;padding:4px 10px;font-size:.78rem;color:var(--muted)}
+.card .right{display:flex;flex-direction:column;min-width:0}
+.card .body{padding:14px 14px 12px;display:grid;gap:12px}
+.card .ctx textarea{border-style:dashed}
+.card .count{float:right;font:.7rem var(--f-mono);color:var(--muted);text-transform:none;letter-spacing:0}
+.card .count.over{color:var(--danger)}
+.card .chips{display:flex;flex-wrap:wrap;gap:5px;background:var(--ground);border:1px solid var(--border);border-radius:6px;padding:7px;min-height:40px}
+.card .chip{font:500 .76rem var(--f-mono);background:var(--teal-deep);color:var(--fg);border-radius:999px;padding:2px 4px 2px 9px;display:inline-flex;gap:2px;align-items:center}
+.card .chip button{border:none;padding:0 5px;font-size:.8rem;color:var(--muted);background:none}
+.card .chips input{border:none;background:none;padding:2px 4px;width:120px;flex:1;font:.8rem var(--f-mono)}
+.card .err{background:rgba(255,138,122,.08);border:1px solid rgba(255,138,122,.35);border-radius:6px;padding:8px 10px;font-size:.88rem;color:var(--danger);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card .err[hidden]{display:none}
+.card .foot{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-top:1px solid var(--border);background:rgba(0,0,0,.12);margin-top:auto}
+.card .saved{font:.72rem var(--f-mono);color:var(--teal);margin-right:auto;margin-left:10px}
+.card.working .fields{opacity:.45;pointer-events:none}
+@media(max-width:800px){.card{grid-template-columns:1fr}.card .left{border-right:none}}
+.card .pick{display:flex;align-items:center;gap:8px;font:500 .74rem var(--f-mono);color:var(--muted);cursor:pointer;user-select:none}
+.card .pick input{width:16px;height:16px;margin:0;accent-color:var(--amber);cursor:pointer}
+.card.picked{border-color:var(--amber)}
+.card.picked .pick{color:var(--amber)}
+.card .run{font:.72rem var(--f-mono);color:var(--muted);min-height:1em}

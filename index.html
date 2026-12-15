@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Photo Attributor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Barlow:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="core/tokens.css">
+<link rel="stylesheet" href="core/base.css">
+<link rel="stylesheet" href="layers/settings-bar/settings-bar.css">
+<link rel="stylesheet" href="layers/toolbar/toolbar.css">
+<link rel="stylesheet" href="components/card/card.css">
+<link rel="stylesheet" href="components/prompt-dialog/prompt-dialog.css">
+</head>
+<body>
+<!-- Canvas only: each part mounts itself into its slot (see app.js). -->
+<div class="band"></div>
+<main>
+  <header class="page-head">
+    <h1>Photo <span>Attributor</span></h1>
+    <div class="tag">titles, descriptions and keywords for stock JPEGs</div>
+  </header>
+  <div id="settings-bar"></div>
+  <div id="toolbar"></div>
+  <section class="scroll"><div class="list" id="cards"></div><div class="empty" id="empty">Drop JPEGs above to start. Each image becomes its own card.</div></section>
+  <footer class="page-foot"><span>© 2026 DGE · <a href="LICENSE">CC BY-NC-ND 4.0</a></span><span>runs in your browser · images go only to the model you pick</span></footer>
+</main>
+<div id="prompt-dialog"></div>
+
+<script src="core/store.js"></script>
+<script src="core/settings.js"></script>
+<script src="core/handle-store.js"></script>
+<script src="core/timings.js"></script>
+<script src="services/jpeg-meta.js"></script>
+<script src="services/image.js"></script>
+<script src="services/gemini.js"></script>
+<script src="services/queue.js"></script>
+<script src="services/exporter.js"></script>
+<script src="layers/settings-bar/settings-bar.js"></script>
+<script src="layers/toolbar/toolbar.js"></script>
+<script src="components/card/card.js"></script>
+<script src="components/prompt-dialog/prompt-dialog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

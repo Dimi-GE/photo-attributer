@@ -1,0 +1,11 @@
+/* EDI palette 1.1 (brand/palette.html). */
+:root {
+  --ground:#0b1520; --surface:#111e2b; --raised:#182838; --border:#233646; --hilite:#2e4659;
+  --fg:#dbe6e4; --muted:#8ea7a8;
+  --teal:#3fa7a0; --teal-deep:#16403f; --amber:#e8a33d; --cream:#f2d29b; --danger:#ff8a7a; --stripe:#ba481b;
+  --elevation:0 1px 0 rgba(255,255,255,.04) inset,0 12px 28px -12px rgba(0,0,0,.75);
+  --f-display:"Space Grotesk","Segoe UI",system-ui,sans-serif;
+  --f-body:"Barlow","Segoe UI",system-ui,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Consolas,monospace;
+  color-scheme:dark;
+}

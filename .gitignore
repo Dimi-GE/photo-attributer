@@ -1,0 +1,12 @@
+# Private workspace notes (EDI rule: never in public repos)
+CLAUDE.md
+.claude/
+.orchestration/
+
+# Test photos and early mockups stay local
+*.jpg
+*.JPG
+*.jpeg
+*.JPEG
+ATR/
+photo-tagger-draft-*.html

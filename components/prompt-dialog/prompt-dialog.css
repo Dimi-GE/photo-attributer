@@ -1,0 +1,6 @@
+.pd{border:1px solid var(--border);border-top-color:var(--hilite);border-radius:10px;background:var(--surface);color:var(--fg);padding:18px;width:min(720px,92vw);box-shadow:var(--elevation)}
+.pd::backdrop{background:rgba(5,10,16,.7)}
+.pd h2{font:700 1.2rem var(--f-display);margin:0 0 4px}
+.pd p{color:var(--muted);font-size:.9rem;margin:0 0 12px}
+.pd textarea{min-height:300px;font:.88rem/1.5 var(--f-mono)}
+.pd .row{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
