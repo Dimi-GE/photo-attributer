@@ -19,7 +19,7 @@ PA.settingsBar = {
           <div class="keyrow"><input id="pa-key" type="password" spellcheck="false" autocomplete="off" placeholder="Paste your key from Google AI Studio">
           <span class="keystate" id="pa-keystate"></span></div></div>
         <div><button id="pa-check">Check key</button></div>
-        <div><button id="pa-prompt">Base prompt…</button></div>
+        <div><button id="pa-prompt">Prompt &amp; limits…</button></div>
       </section>`;
     const $ = id => root.querySelector("#" + id);
     const model = $("pa-model"), key = $("pa-key"), state = $("pa-keystate");

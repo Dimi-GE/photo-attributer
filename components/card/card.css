@@ -31,3 +31,4 @@
 .card.picked{border-color:var(--amber)}
 .card.picked .pick{color:var(--amber)}
 .card .run{font:.72rem var(--f-mono);color:var(--muted);min-height:1em}
+.card .f-title.over,.card .f-desc.over{border-color:var(--danger)}

@@ -2,7 +2,13 @@
 window.PA = window.PA || {};
 PA.gemini = (() => {
   const BASE = "https://generativelanguage.googleapis.com/v1beta";
-  const LIMITS = { title: 200, description: 200, keywords: 50 };
+  // Limits, editable in the Prompt & limits dialog. Title/description over the limit are kept whole and flagged on the card;
+  // keywords past the max (the least relevant ones) are dropped.
+  const limits = () => ({
+    title: +PA.settings.get("limTitle"),
+    description: +PA.settings.get("limDesc"),
+    keywords: +PA.settings.get("limKw"),
+  });
 
   const fail = reason => { const e = new Error(reason); e.reason = reason; return e; };
 
@@ -31,16 +37,23 @@ PA.gemini = (() => {
     throw fail(`Request rejected (${res.status})${msg ? ": " + msg.slice(0, 140) : ""}`);
   }
 
+  // Rough word root, so "lantern/lanterns", "walk/walking", "city/cities", "glass/glasses" count as one.
+  const root = w => w
+    .replace(/ies$/, "y")
+    .replace(/(ss|x|z|ch|sh)es$/, "$1")
+    .replace(/([^s])s$/, "$1")
+    .replace(/(...)ing$/, "$1")
+    .replace(/(...)ed$/, "$1");
+  const keyOf = k => k.toLowerCase().split(/\s+/).map(root).join(" ");
+
   function clean(out) {
-    const seen = new Set();
+    const L = limits(), seen = new Set();
+    // first one wins: the list comes most relevant first
     const keywords = (Array.isArray(out.keywords) ? out.keywords : [])
-      .map(k => String(k).trim()).filter(k => k && !seen.has(k.toLowerCase()) && seen.add(k.toLowerCase()))
-      .slice(0, LIMITS.keywords);
-    return {
-      title: String(out.title || "").trim().slice(0, LIMITS.title),
-      description: String(out.description || "").trim().slice(0, LIMITS.description),
-      keywords,
-    };
+      .map(k => String(k).trim().toLowerCase())
+      .filter(k => k && !seen.has(keyOf(k)) && seen.add(keyOf(k)))
+      .slice(0, L.keywords);
+    return { title: String(out.title || "").trim(), description: String(out.description || "").trim(), keywords };
   }
 
   // → { title, description, keywords[] }
@@ -91,5 +104,5 @@ PA.gemini = (() => {
       .filter(n => /^gemini/.test(n) && !/tts|image|live|audio|embedding/.test(n));
   }
 
-  return { generate, listModels, LIMITS };
+  return { generate, listModels, limits };
 })();

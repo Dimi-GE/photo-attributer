@@ -1,7 +1,7 @@
 // One card per image. Built once, then patched, so typing never loses focus.
 window.PA = window.PA || {};
 PA.card = (() => {
-  const L = () => PA.gemini.LIMITS;
+  const L = () => PA.gemini.limits();
   const label = { idle: "Ready", queued: "Queued", working: "Generating…", done: "Done", failed: "Failed" };
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const els = new Map();
@@ -73,9 +73,14 @@ PA.card = (() => {
 
   function counts(c) {
     const { q } = els.get(c.id);
-    const set = (sel, n, max, unit = "") => { const s = q(sel); s.textContent = `${n} / ${max}${unit}`; s.classList.toggle("over", n > max); };
-    set(".c-title", c.title.length, L().title);
-    set(".c-desc", c.description.length, L().description);
+    const set = (sel, n, max, unit = "", field) => {
+      const s = q(sel), over = n > max;
+      s.textContent = `${n} / ${max}${unit}${over ? " · too long, shorten it" : ""}`;
+      s.classList.toggle("over", over);
+      if (field) q(field).classList.toggle("over", over);
+    };
+    set(".c-title", c.title.length, L().title, "", ".f-title");
+    set(".c-desc", c.description.length, L().description, "", ".f-desc");
     set(".c-kw", c.keywords.length, L().keywords, " kw");
   }
 
@@ -119,7 +124,8 @@ PA.card = (() => {
       ? `Metadata in file (${f.where.join(" + ")}): loaded into the fields`
       : `No title or keywords in file${f.hasExif ? " (camera data only)" : ""}`;
     const err = q(".err");
-    err.hidden = c.state !== "failed";
+    err.hidden = !(c.state === "failed" || (c.state === "queued" && c.error));
+    q(".retry").hidden = c.state !== "failed";
     q(".err-text").textContent = c.error || "";
     q(".gen").textContent = c.state === "done" || f.found ? "Regenerate" : "Generate";
     q(".gen").disabled = c.state === "working" || c.state === "queued";

@@ -1,20 +1,20 @@
 // One request at a time: the next card goes out only when the previous one is filled.
-// A failed card is skipped; 3 failures in a row stop the queue (something is broken, not bad luck).
+// A failed card goes to the back of the queue and is tried again later, up to 3 tries in total.
+// After the 3rd failure it stays failed (reason + Retry); the queue never stops on its own.
 window.PA = window.PA || {};
 PA.queue = (() => {
-  const STOP_AFTER = 3;
+  const MAX_TRIES = 3;
   const waiting = [];
+  const tries = new Map(); // card id → failed tries in this run
   let running = false;
-  let failsInRow = 0;
-  let stopped = "";
 
-  const info = () => PA.store.emit("queue", { running, waiting: waiting.length, stopped });
+  const info = () => PA.store.emit("queue", { running, waiting: waiting.length });
 
   function enqueue(ids) {
-    stopped = "";
     for (const id of ids) {
       const c = PA.store.get(id);
       if (!c || c.state === "working" || waiting.includes(id)) continue;
+      tries.set(id, 0);
       waiting.push(id);
       PA.store.update(id, { state: "queued", error: "" });
     }
@@ -23,7 +23,7 @@ PA.queue = (() => {
   }
 
   async function work() {
-    running = true; failsInRow = 0; info();
+    running = true; info();
     while (waiting.length) {
       const id = waiting.shift();
       const c = PA.store.get(id);
@@ -40,17 +40,21 @@ PA.queue = (() => {
           context: c.context,
           imageB64: PA.image.forModel(c.img),
         });
-        failsInRow = 0;
+        tries.delete(id);
         const secs = Math.round((Date.now() - started) / 1000);
         PA.timings.add(model, thinking, secs);
         PA.store.update(id, { ...out, state: "done", exported: "", run: { model, thinking, secs } }, "fields");
         PA.store.emit("timings");
       } catch (e) {
-        failsInRow++;
-        PA.store.update(id, { state: "failed", error: e.reason || e.message || "Unknown error." });
-        if (failsInRow >= STOP_AFTER) {
-          for (const w of waiting.splice(0)) PA.store.update(w, { state: "idle" });
-          stopped = `Stopped after ${STOP_AFTER} failures in a row. Check the reasons on the cards.`;
+        const n = (tries.get(id) || 0) + 1;
+        const reason = e.reason || e.message || "Unknown error.";
+        if (n < MAX_TRIES) {
+          tries.set(id, n);
+          waiting.push(id);
+          PA.store.update(id, { state: "queued", error: `Try ${n} of ${MAX_TRIES} failed: ${reason} Trying again at the end of the queue.` });
+        } else {
+          tries.delete(id);
+          PA.store.update(id, { state: "failed", error: `Failed ${MAX_TRIES} times. Last reason: ${reason}` });
         }
       }
       info();

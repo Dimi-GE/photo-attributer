@@ -64,7 +64,6 @@ PA.toolbar = {
       const picked = cards.filter(c => c.selected).length;
       $("pa-expall").textContent = picked ? `Export selected (${picked})` : "Export all";
       $("pa-expall").disabled = !(picked ? cards.filter(c => c.selected) : cards).some(c => c.title.trim() || c.keywords.length);
-      if (q && q.stopped) say(q.stopped, true);
     };
     ["added", "changed", "removed"].forEach(ev => PA.store.on(ev, () => refresh()));
     PA.store.on("queue", refresh);
