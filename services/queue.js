@@ -51,7 +51,7 @@ PA.queue = (() => {
         tries.delete(id);
         const secs = Math.round((Date.now() - started) / 1000);
         PA.timings.add(model, thinking, secs);
-        PA.store.update(id, { ...out, state: "done", exported: "", run: { model, thinking, secs } }, "fields");
+        PA.store.update(id, { ...out, moved: [], state: "done", exported: "", run: { model, thinking, secs } }, "fields");
         PA.store.emit("timings");
       } catch (e) {
         const n = (tries.get(id) || 0) + 1;

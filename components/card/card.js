@@ -57,6 +57,40 @@ PA.card = (() => {
       const b = e.target.closest("button[data-k]");
       if (b) { c.keywords.splice(+b.dataset.k, 1); chips(c); touched(c); } else kw.focus();
     };
+    // Drag a keyword chip to change its place (the order is the relevance order sent to the stock sites).
+    const box = q(".chips");
+    let from = -1;
+    const clearMarks = () => box.querySelectorAll(".chip.before, .chip.after").forEach(n => n.classList.remove("before", "after"));
+    const target = e => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return { i: c.keywords.length, chip: null };          // empty space → to the end
+      const r = chip.getBoundingClientRect(), after = e.clientX > r.left + r.width / 2;
+      return { i: +chip.dataset.i + (after ? 1 : 0), chip, after };
+    };
+    box.addEventListener("dragstart", e => {
+      const chip = e.target.closest(".chip"); if (!chip) return;
+      from = +chip.dataset.i; chip.classList.add("dragging");
+      e.dataTransfer.effectAllowed = "move"; e.dataTransfer.setData("text/plain", c.keywords[from]);
+    });
+    box.addEventListener("dragover", e => {
+      if (from < 0) return;
+      e.preventDefault(); e.stopPropagation();
+      clearMarks(); const t = target(e); if (t.chip) t.chip.classList.add(t.after ? "after" : "before");
+    });
+    box.addEventListener("drop", e => {
+      if (from < 0) return;
+      e.preventDefault(); e.stopPropagation(); clearMarks();
+      let to = target(e).i;
+      if (to > from) to--;                                               // removing the dragged one shifts the rest left
+      if (to !== from) {
+        const [k] = c.keywords.splice(from, 1); c.keywords.splice(to, 0, k);
+        c.moved = [...new Set([...(c.moved || []), k])];               // amber until the next generate
+        chips(c); touched(c);
+      }
+      from = -1;
+    });
+    box.addEventListener("dragend", () => { from = -1; clearMarks(); box.querySelectorAll(".dragging").forEach(n => n.classList.remove("dragging")); });
+
     q(".gen").onclick = () => PA.queue.one(c.id);
     q(".retry").onclick = () => PA.queue.one(c.id);
     q(".remove").onclick = () => PA.store.remove(c.id);
@@ -89,7 +123,7 @@ PA.card = (() => {
     const box = q(".chips"), input = q(".f-kw");
     box.querySelectorAll(".chip").forEach(n => n.remove());
     input.insertAdjacentHTML("beforebegin", c.keywords.map((k, i) =>
-      `<span class="chip">${esc(k)}<button data-k="${i}" title="Remove">×</button></span>`).join(""));
+      `<span class="chip${c.moved && c.moved.includes(k) ? " moved" : ""}" draggable="true" data-i="${i}">${esc(k)}<button data-k="${i}" title="Remove">×</button></span>`).join(""));
     counts(c);
   }
 

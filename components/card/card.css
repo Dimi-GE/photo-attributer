@@ -32,3 +32,8 @@
 .card.picked .pick{color:var(--amber)}
 .card .run{font:.72rem var(--f-mono);color:var(--muted);min-height:1em}
 .card .f-title.over,.card .f-desc.over{border-color:var(--danger)}
+.card .chip{cursor:grab}
+.card .chip.dragging{opacity:.4}
+.card .chip.before{box-shadow:-3px 0 0 var(--amber)}
+.card .chip.after{box-shadow:3px 0 0 var(--amber)}
+.card .chip.moved{background:rgba(232,163,61,.22);box-shadow:inset 0 0 0 1px var(--amber)}

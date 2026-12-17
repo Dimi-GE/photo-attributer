@@ -29,9 +29,11 @@ PA.toolbar = {
     drop.onkeydown = e => { if (e.key === "Enter" || e.key === " ") pick(); };
     input.onchange = () => { PA.app.addFiles([...input.files].map(file => ({ file }))); input.value = ""; };
     // the whole page accepts drops, so a missed drop doesn't open the image in the browser
-    addEventListener("dragover", e => { e.preventDefault(); drop.classList.add("over"); });
+    const hasFiles = e => [...(e.dataTransfer && e.dataTransfer.types || [])].includes("Files");
+    addEventListener("dragover", e => { if (!hasFiles(e)) return; e.preventDefault(); drop.classList.add("over"); });
     addEventListener("dragleave", e => { if (!e.relatedTarget) drop.classList.remove("over"); });
     addEventListener("drop", async e => {
+      if (!hasFiles(e)) return;
       e.preventDefault(); drop.classList.remove("over");
       // handles must be requested right away, before any await
       const items = [...e.dataTransfer.items].filter(i => i.kind === "file");
