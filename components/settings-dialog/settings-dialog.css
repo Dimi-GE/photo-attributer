@@ -1,0 +1,3 @@
+.sd .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.sd .grid label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted)}
+.pd h3{font:700 1rem var(--f-display);margin:14px 0 4px}

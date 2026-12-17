@@ -1,14 +1,18 @@
 // One request at a time: the next card goes out only when the previous one is filled.
 // A failed card goes to the back of the queue and is tried again later, up to 3 tries in total.
 // After the 3rd failure it stays failed (reason + Retry); the queue never stops on its own.
+// Pacing: at least N seconds (Settings → gap) between two sends, counted from the previous send.
 window.PA = window.PA || {};
 PA.queue = (() => {
   const MAX_TRIES = 3;
   const waiting = [];
   const tries = new Map(); // card id → failed tries in this run
   let running = false;
+  let lastSent = 0;     // ms, when the previous request went out
+  let nextAt = 0;       // ms, when the next one may go (0 = now)
 
-  const info = () => PA.store.emit("queue", { running, waiting: waiting.length });
+  const info = () => PA.store.emit("queue", { running, waiting: waiting.length, nextAt });
+  const sleep = ms => new Promise(r => setTimeout(r, ms));
 
   function enqueue(ids) {
     for (const id of ids) {
@@ -25,11 +29,15 @@ PA.queue = (() => {
   async function work() {
     running = true; info();
     while (waiting.length) {
+      const gap = (+PA.settings.get("gap") || 0) * 1000;
+      const wait = lastSent + gap - Date.now();
+      if (wait > 0) { nextAt = Date.now() + wait; info(); await sleep(wait); nextAt = 0; }
       const id = waiting.shift();
       const c = PA.store.get(id);
       if (!c) continue;
       const model = PA.settings.get("model"), thinking = PA.settings.get("thinking");
       const started = Date.now();
+      lastSent = started;
       PA.store.update(id, { state: "working", error: "", started });
       info();
       try {

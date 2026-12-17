@@ -1,4 +1,4 @@
-.settings{display:grid;grid-template-columns:240px 170px 1fr auto auto;gap:12px;align-items:end;padding:14px}
+.settings{display:grid;grid-template-columns:240px 170px 1fr auto auto auto;gap:12px;align-items:end;padding:14px}
 .settings .keystate{flex:none;font:500 .72rem var(--f-mono);color:var(--muted);white-space:nowrap;align-self:center}
 .settings .keystate.ok{color:var(--teal)}
 .settings .keystate.bad{color:var(--danger)}
@@ -6,3 +6,6 @@
 @media(max-width:800px){.settings{grid-template-columns:1fr}}
 .settings select{appearance:auto;cursor:pointer}
 .settings select:disabled{color:var(--muted);opacity:.6;cursor:not-allowed}
+/* gear: same size as the other buttons so the borders line up; the icon is only scaled visually */
+.settings .gear{padding-inline:12px}
+.settings .gear span{display:inline-block;line-height:0;transform:scale(1.3)}

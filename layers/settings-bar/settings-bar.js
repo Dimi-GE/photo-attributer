@@ -19,7 +19,8 @@ PA.settingsBar = {
           <div class="keyrow"><input id="pa-key" type="password" spellcheck="false" autocomplete="off" placeholder="Paste your key from Google AI Studio">
           <span class="keystate" id="pa-keystate"></span></div></div>
         <div><button id="pa-check">Check key</button></div>
-        <div><button id="pa-prompt">Prompt &amp; limits…</button></div>
+        <div><button id="pa-prompt">Base prompt…</button></div>
+        <div><button id="pa-gear" class="gear" title="Settings: limits, pacing" aria-label="Settings"><span>⚙</span></button></div>
       </section>`;
     const $ = id => root.querySelector("#" + id);
     const model = $("pa-model"), key = $("pa-key"), state = $("pa-keystate");
@@ -82,6 +83,7 @@ PA.settingsBar = {
     key.addEventListener("change", check);
     $("pa-check").onclick = check;
     $("pa-prompt").onclick = () => PA.promptDialog.open();
+    $("pa-gear").onclick = () => PA.settingsDialog.open();
 
     // a saved key is checked on open, so the list is ready without a click
     if (key.value) check(); else show("no key");

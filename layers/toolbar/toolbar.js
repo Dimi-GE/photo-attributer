@@ -59,7 +59,7 @@ PA.toolbar = {
     const refresh = q => {
       const cards = PA.store.cards, done = cards.filter(c => c.state === "done").length;
       $("pa-progress").innerHTML = cards.length
-        ? `${done} / ${cards.length} done${q && q.running ? " · working" : ""}<div class="bar"><i style="width:${done / cards.length * 100}%"></i></div>` : "";
+        ? `${done} / ${cards.length} done${q && q.running ? (q.nextAt ? ` · next request in ${Math.ceil((q.nextAt - Date.now()) / 1000)} s` : " · working") : ""}<div class="bar"><i style="width:${done / cards.length * 100}%"></i></div>` : "";
       $("pa-genall").disabled = !cards.some(c => c.state !== "done" && c.state !== "working");
       const picked = cards.filter(c => c.selected).length;
       $("pa-expall").textContent = picked ? `Export selected (${picked})` : "Export all";

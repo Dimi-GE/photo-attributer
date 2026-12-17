@@ -26,6 +26,7 @@ PA.app = {
     [PA.settingsBar, "settings-bar"],
     [PA.toolbar, "toolbar"],
     [PA.promptDialog, "prompt-dialog"],
+    [PA.settingsDialog, "settings-dialog"],
   ];
   for (const [part, slot] of parts) part.mount(document.getElementById(slot));
 

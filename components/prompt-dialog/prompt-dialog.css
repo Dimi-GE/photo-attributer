@@ -4,6 +4,3 @@
 .pd p{color:var(--muted);font-size:.9rem;margin:0 0 12px}
 .pd textarea{min-height:300px;font:.88rem/1.5 var(--f-mono)}
 .pd .row{display:flex;justify-content:space-between;gap:8px;margin-top:12px}
-.pd h3{font:700 1rem var(--f-display);margin:14px 0 4px}
-.pd .lims{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.pd .lims label{display:flex;flex-direction:column;gap:4px;font-size:.85rem;color:var(--muted)}
